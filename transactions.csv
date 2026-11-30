@@ -4,7 +4,6 @@ id,date,kind,category,amount,description
 3,2026-10-03,expense,Food,42.30,Weekly shop
 4,2026-10-05,expense,Transport,12.50,Bus pass
 5,2026-10-08,expense,Bills,60.00,Electricity
-6,2026-10-10,expense,Entertainment,15.99,Cinema
 7,2026-10-12,expense,Food,8.75,Lunch
 8,2026-10-15,expense,Shopping,34.00,Clothes
 9,2026-10-18,expense,Food,51.20,Groceries
@@ -20,6 +19,8 @@ id,date,kind,category,amount,description
 19,2026-11-11,expense,Bills,60.00,Electricity
 20,2026-11-14,expense,Shopping,75.49,Headphones
 21,2026-11-16,expense,Food,47.85,Groceries
-22,2026-11-19,expense,Transport,9.20,Taxi
-23,2026-11-22,expense,Food,18.60,Dinner out
-24,2026-11-24,expense,Other,5.00,Snacks
+22,2026-11-19,expense,Transport,9.60,Taxi
+23,2026-11-29,expense,Food,100.00,
+24,2026-11-29,expense,Food,100.00,
+25,2026-11-29,expense,Food,100.00,
+26,2026-11-30,expense,Transport,2000.00,travelling
