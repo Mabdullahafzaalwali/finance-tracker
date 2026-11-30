@@ -37,10 +37,10 @@ From the project folder:
 
 ```bash
 # Text version
-python cli.py
+python3 cli.py
 
 # Graphical version
-python gui.py
+python3 gui.py
 ```
 
 Both versions load `transactions.csv` from the project folder at start-up (or
@@ -49,7 +49,7 @@ start empty if it is missing) and save back to it.
 ## How to test
 
 ```bash
-python -m unittest -v
+python3 -m unittest -v
 ```
 
 There are 30 tests covering every requirement with normal, boundary and invalid
