@@ -387,5 +387,33 @@ class TestBudget(unittest.TestCase):
             tracker.set_budget("Food", "-5")
 
 
+    class TestTransaction(unittest.TestCase):
+         """Converting a Transaction to and from a CSV row."""
+
+    def test_to_row_formats_every_field(self):
+        """to_row gives six strings, with the amount to 2 decimal places."""
+        tracker = core.FinanceTracker()
+        tx = tracker.add("2026-11-05", "expense", "Food", "12.5", "Lunch")
+        self.assertEqual(tx.to_row(), ["1", "2026-11-05", "expense", "Food", "12.50", "Lunch"])
+
+    def test_from_row_round_trip(self):
+        """A row made by to_row turns back into the same transaction."""
+        tracker = core.FinanceTracker()
+        original = tracker.add("2026-11-05", "expense", "Food", "12.50", "Lunch")
+        copy = core.Transaction.from_row(original.to_row())
+        self.assertEqual(copy.to_row(), original.to_row())
+
+    def test_from_row_rejects_bad_rows(self):
+        """Rows with missing columns, a bad id or a bad amount raise ValueError."""
+        bad_rows = [
+            ["1", "2026-11-05", "expense", "Food", "12.50"],
+            ["abc", "2026-11-05", "expense", "Food", "12.50", "Lunch"],
+            ["1", "2026-11-05", "expense", "Food", "-3", "Lunch"],
+        ]
+        for row in bad_rows:
+            with self.assertRaises(ValueError):
+                core.Transaction.from_row(row)
+
+
 if __name__ == "__main__":
     unittest.main()
