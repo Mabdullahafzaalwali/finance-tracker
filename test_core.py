@@ -126,6 +126,22 @@ class TestSearch(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._tracker().search(month="Nov 2026")
 
+    def test_search_by_kind_only(self):
+        """Searching by kind alone returns only that kind of transaction."""
+        tracker = self._tracker()
+        tracker.add("2026-11-01", "income", "Salary", "1800.00", "November pay")
+
+        income = tracker.search(kind="income")
+        self.assertEqual(len(income), 1)
+        self.assertEqual(income[0].kind, "income")
+
+        expenses = tracker.search(kind="expense")
+        self.assertEqual(len(expenses), 3)
+        for transaction in expenses:
+            self.assertEqual(transaction.kind, "expense")
+
+
+
 
 class TestSort(unittest.TestCase):
     """FR4 - sort the shown transactions."""
