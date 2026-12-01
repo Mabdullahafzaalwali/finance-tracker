@@ -141,8 +141,6 @@ class TestSearch(unittest.TestCase):
             self.assertEqual(transaction.kind, "expense")
 
 
-
-
 class TestSort(unittest.TestCase):
     """FR4 - sort the shown transactions."""
 
@@ -153,6 +151,30 @@ class TestSort(unittest.TestCase):
             tracker.add(PAST_DATE, "expense", "Food", amount, "x")
         amounts = [t.amount for t in tracker.sort(tracker.get_all(), "amount", descending=True)]
         self.assertEqual(amounts, sorted(amounts, reverse=True))
+
+    def test_sort_by_category_alphabetical(self):
+        """Sorting by category puts categories in A-Z order."""
+        tracker = core.FinanceTracker()
+        tracker.add("2026-11-10", "expense", "Transport", "3.00", "bus")
+        tracker.add("2026-11-02", "expense", "Food", "10.00", "lunch")
+        tracker.add("2026-11-20", "expense", "Bills", "60.00", "electric")
+        categories = [t.category for t in tracker.sort(tracker.get_all(), "category")]
+        self.assertEqual(categories, ["Bills", "Food", "Transport"])
+
+    def test_sort_by_date_both_directions(self):
+        """Sorting by date works oldest-first and newest-first."""
+        tracker = core.FinanceTracker()
+        tracker.add("2026-11-10", "expense", "Transport", "3.00", "bus")
+        tracker.add("2026-11-02", "expense", "Food", "10.00", "lunch")
+        tracker.add("2026-11-20", "expense", "Bills", "60.00", "electric")
+
+        oldest_first = [t.date.isoformat() for t in tracker.sort(tracker.get_all(), "date")]
+        self.assertEqual(oldest_first, ["2026-11-02", "2026-11-10", "2026-11-20"])
+
+        newest_first = [t.date.isoformat()
+                        for t in tracker.sort(tracker.get_all(), "date", descending=True)]
+        self.assertEqual(newest_first, ["2026-11-20", "2026-11-10", "2026-11-02"])
+
 
     def test_T13_sort_boundaries(self):
         """T13 (boundary): empty, single-item and equal-value lists are handled."""
